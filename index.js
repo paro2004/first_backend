@@ -1,3 +1,6 @@
+import dotenv from "dotenv";
+dotenv.config();
+
 import { faker } from '@faker-js/faker';
 import mysql from "mysql2";
 import express from "express";
@@ -11,7 +14,7 @@ const app = express();
 app.use(methodOverride("_method"));
 app.use(express.urlencoded({extended: true}));
 
-let port = 3000;
+let port = process.env.PORT || 3000;
 
 app.listen(port, () => {
     console.log(`server is listening on the port ${port}`);
@@ -24,12 +27,11 @@ const __dirname = path.dirname(__filename);
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "/views"));
 
-
 const connection = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    database: 'delta_app',
-    password: '0508'
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    database: process.env.DB_NAME,
+    password: process.env.DB_PASSWORD
 });
 
 let getRandomUser = () => {
