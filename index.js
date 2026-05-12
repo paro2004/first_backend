@@ -52,6 +52,21 @@ for(let i = 1; i <= 100; i++){
 console.log(data);
 
 
+let q = `
+INSERT INTO user (id, username, email, password)
+VALUES ?
+`;
+
+connection.query(q, [data], (err, result) => {
+    if(err){
+        console.log(err);
+    }
+    else{
+        console.log(result);
+    }
+});
+
+
 //home route
 app.get("/", (req, res) => {
     let q = `SELECT count(*) FROM user`;
