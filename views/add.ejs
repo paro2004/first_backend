@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Users</title>
+    <style>
+        button{
+            background-color: aquamarine;
+            text-decoration-color: black;
+            height: 40px;
+            width: 80px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Add the details of the users</h2>
+    <form method = "POST" action = "/user">
+        <input type="text" name = "username" placeholder="Enter username">
+        <br>
+        <br>
+        <input type="email" name = "email" placeholder="Enter email">
+        <br>
+        <br>
+        <input type="text" name = "password" placeholder="Enter password">
+        <button>Add</button>
+    </form>
+</body>
+</html>
